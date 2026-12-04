@@ -1,0 +1,31 @@
+services:
+  mysql-test:
+    image: mysql:8.4
+    container_name: lms-mysql-test
+    environment:
+      MYSQL_DATABASE: lms_test
+      MYSQL_USER: lms_test
+      MYSQL_PASSWORD: lms_test_pass
+      MYSQL_ROOT_PASSWORD: root_password
+    ports:
+      - "3306:3306"
+
+  postgres-stage:
+    image: postgres:17-alpine
+    container_name: lms-postgres-stage
+    environment:
+      POSTGRES_DB: lms_stage
+      POSTGRES_USER: lms_stage
+      POSTGRES_PASSWORD: lms_stage_pass
+    ports:
+      - "5432:5432"
+
+  postgres-prod:
+    image: postgres:17-alpine
+    container_name: lms-postgres-prod
+    environment:
+      POSTGRES_DB: lms_prod
+      POSTGRES_USER: lms_prod
+      POSTGRES_PASSWORD: change_me_in_prod
+    ports:
+      - "5433:5432"

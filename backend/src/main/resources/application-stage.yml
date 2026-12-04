@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/lms_stage}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USERNAME:lms_stage}
+    password: ${DB_PASSWORD:lms_stage_pass}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+logging:
+  level:
+    com.lms.enterprise: INFO

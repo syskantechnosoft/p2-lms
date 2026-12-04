@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: jdbc:sqlite:${SQLITE_DB_PATH:./data/lms-dev.db}
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      maximum-pool-size: 1
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+
+logging:
+  level:
+    com.lms.enterprise: DEBUG
